@@ -537,6 +537,25 @@ export type JournalPost = {
 
 export const JOURNAL: JournalPost[] = [
 {
+    slug: "telegram-bot-for-business-orders-support",
+    title: "Using a Telegram bot for business orders and support without hiring anyone",
+    date: "2026-11-28",
+    readMin: 5,
+    category: "Telegram / Bots",
+    dek: "A Telegram bot takes orders and answers the same questions all day, so your team can do the work that needs a person.",
+    image: "/images/work-smokes.jpg",
+    body: [
+      "A Telegram bot for business is a small program that lives inside Telegram and does the repetitive work your team does by hand: taking orders, answering the same questions, and keeping customers in the loop. If you run a small business in San Antonio or anywhere in South Texas and your customers already use Telegram, it is the closest thing to hiring someone who never sleeps, never forgets, and never asks for a day off. It does not replace your people. It takes the routine off their plate so they can do the work that actually needs a person.",
+      "Orders are where a bot earns its keep. A customer opens Telegram, taps through your menu or your service list, and places an order in under a minute. The bot confirms it, repeats it back so there are no mistakes, and drops it where your staff can see it — a group chat, a channel, or straight to the person on shift. No phone tag, no missed call while you are with another customer, no order scribbled on a scrap of paper that gets lost by lunch. For a restaurant, a bakery, a shop, or any business that takes the same kind of order all day, that is hours a week back.",
+      "Support is the other half. Most of the messages a small business gets are the same five questions: what are your hours, where are you, how much is it, do you have this in stock, can I book a time. A bot answers those instantly, at midnight or on a Sunday, without anyone on your team having to pick up the phone. When a question is actually complicated, the bot hands it to a person instead of guessing. Customers get an answer in seconds instead of waiting hours for a reply, and your team stops spending the morning clearing a backlog of messages that a machine could have handled.",
+      "Telegram is a good place for this because your customers are already there. There is no app for them to download, no account to create, and no password to forget. It works the same on an old Android phone and a new iPhone, and messages arrive the moment they are sent. A customer who finds you on Google or walks past your shop can scan a code or tap a link and be talking to your business in ten seconds. That low friction is the whole point: every extra step between a customer and an order is a customer who gives up.",
+      "Here is what a bot will not do. It will not sell for you, it will not fix a bad menu, and it will not make customers appear. It is only as good as the information you give it: if your prices change and nobody updates the bot, it will confidently quote the old price. The setup is the real work — writing clear answers, laying out the order flow the way your staff actually works, and deciding what the bot handles and what goes straight to a person. A bot built in an afternoon and never touched again slowly becomes wrong. One that gets updated when your business changes stays useful.",
+      "What we build at N3xUs Konc3pt'z is a custom Telegram bot made for one business, not a generic template with your name pasted on it. It takes orders the way you take them, answers the questions your customers actually ask, and sends the order straight to your team. A custom Telegram bot is $50, and managed bot hosting is $9.99 a month, which keeps it online, updated, and backed up so you never have to think about servers. If your customers are on Discord instead, the same idea applies there too — the platform is a detail, the work is the same.",
+      "The test is simple. If you answer the same questions every day, take orders by phone or direct message, and lose messages after hours, a Telegram bot will pay for itself fast. If your customers mostly walk in and your phone rarely rings, it will not, and you should spend the money on something else. That is the honest way to decide. If it sounds like your business, tell us how you take orders now and what your customers keep asking — we will tell you straight whether a bot fits, and what it would do for you.",
+      "If you want one, the fastest way to start is to gather what the bot needs to know: your menu or price list, your hours, your address, and the five questions you answer most. That is most of the work, and it is work only you can do — nobody else knows your business that well. Send it to us and we build the bot around it, test the order flow with you, and hand over something your customers can use the same day. No new app for them, no new system for your team to learn, just the messages you already answer, handled before they reach you."
+    ],
+  },
+{
     slug: "custom-discord-bot-for-small-business",
     title: "A custom Discord bot for a small business: what it actually does",
     date: "2026-11-27",
