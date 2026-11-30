@@ -537,6 +537,24 @@ export type JournalPost = {
 
 export const JOURNAL: JournalPost[] = [
 {
+    slug: "why-your-website-is-slow-on-phones",
+    title: "Why your website is slow on phones, and what to fix first",
+    date: "2026-11-30",
+    readMin: 4,
+    category: "Infra / Performance",
+    dek: "Most of your customers meet your site on a phone. Here is what makes it slow, and the order to fix it in.",
+    image: "/images/work-pulse.jpg",
+    body: [
+      "Most of your customers will meet your website on a phone, on a cellular connection, while they are standing somewhere doing something else. That is the whole test. Website speed on mobile is not a technical metric for developers to argue about. It is whether a person in San Antonio searching for a plumber, a taco truck, or a salon waits for your page to load or taps the next result instead. A slow site does not get a second chance. The customer does not know why it is slow and does not care. They just leave.",
+      "When people say a website is slow on phones, they usually mean one of three things, and they are all fixable. The first is images. A phone photo straight off a camera can be several megabytes, and a page with six of those is asking a phone on a weak signal to download a small movie before it shows anything. The fix is simple and unglamorous: resize the image to the size it will actually display at, compress it, and use a modern format. A photo that is 200 kilobytes instead of 4 megabytes looks the same on a phone screen and loads twenty times faster. Nobody notices the compression. Everybody notices the wait.",
+      "The second is everything loading before the page does. Fonts from three different providers, a chat widget, a review widget, a tracking script, a video that starts playing before anyone asked for it, a slider with five slides when the customer only ever sees the first one. Each of those is a separate request the phone has to make, and on a bad connection each one adds a delay. The honest question for each one is whether it earns its place. A chat widget that nobody answers is not a feature. It is a weight. Cut what does not help the customer, and load what is left after the page itself is on screen.",
+      "The third is the hosting and the way the site was built. A cheap shared host that puts your site on a crowded server with hundreds of others will be slow no matter how good the design is. So will a site built from a bloated template that loads every feature it ships with, whether you use them or not. Caching helps. Compression helps. A host that keeps the software updated helps. But there is no plugin that fixes a foundation that was never built for speed. If the site was assembled from a template with a page builder and twenty plugins, it will carry that weight on every single visit.",
+      "Here is how to check your own site honestly. Open it on your own phone, on cellular data, not on your shop wifi. Time it. Tap through to the page a customer actually needs, the menu, the booking form, the contact page. If it feels slow to you, it is slow to them, and you are the most patient visitor it will ever get. There are free tools that will score the page and list the problems, and they are useful as a starting point. Do not chase a perfect score. Chase the feeling of the page opening when you tap it.",
+      "The order to fix things in matters. Start with the images, because they are usually the biggest single win and the cheapest to fix. Then cut the widgets and scripts that are not doing real work. Then look at the hosting and the build itself. That order works because it fixes the things the customer feels first. A site that loads its text and its call button in a second and its photos a moment later feels fast. A site that shows nothing for five seconds and then everything at once feels broken, even if the total time is the same.",
+      "That is how we build. A website from us is $375 for web design, $675 for web development when the site has to do real work like booking or ordering, and it is built to load fast on a phone from the start, not fixed later. Managed site hosting is $19.99 a month and covers the hosting, the certificate, the backups, and the updates, so the site does not quietly get slow again after launch. If you already have a site and it is slow, send us the address and tell us what feels wrong. We will tell you what to fix first, in plain terms, before you pay anything.",
+    ],
+  },
+{
     slug: "local-seo-san-antonio-google-business-profile",
     title: "Local SEO in San Antonio starts with your Google Business Profile",
     date: "2026-11-29",
