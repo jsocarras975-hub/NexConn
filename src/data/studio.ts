@@ -537,6 +537,25 @@ export type JournalPost = {
 
 export const JOURNAL: JournalPost[] = [
 {
+    slug: "landing-page-conversion-one-offer",
+    title: "Landing page conversion: how to choose the one offer your page should make",
+    date: "2026-12-09",
+    readMin: 5,
+    category: "Design / Conversion",
+    dek: "A landing page that asks for five things gets none of them. Choosing one offer — and building the whole page around it — is what turns visitors into calls.",
+    image: "/images/studio-desk.jpg",
+    body: [
+      "A landing page has one job, and most of them try to do five. A visitor in San Antonio clicks an ad or a search result, lands on your page, and finds a menu, three different services, a newsletter signup, and a button that says Learn More — so they do none of it and leave. Landing page conversion is not about design tricks or a clever headline. It is about giving one person one clear thing to do, and making it obvious what happens when they do it. If your page cannot answer that in five seconds, the design does not matter.",
+      "Start with what an offer actually is. An offer is not a discount and it is not a slogan. It is the trade your page is proposing: the visitor gives you something — a phone number, an email address, a few minutes on a call — and gets something specific in return. A free quote for a roof repair. A booked appointment for a haircut. A call back within the hour. The offer is the reason the page exists, and everything else on the page — the headline, the photo, the form — is there to make that one trade easy to say yes to.",
+      "The most common mistake is putting more than one offer on the page. A contractor's landing page asks visitors to get a quote, download a guide, follow the business on social media, and call for emergencies, all at once. Each extra option gives the visitor another reason to decide later, and later means never. A page with one offer is not a page with less on it. It is a page where every line points the same way, so the visitor never has to stop and figure out what you want them to do.",
+      "So how do you choose the one offer? Pick the thing the customer who lands on this page already wants. The page is not the place to introduce your whole business. It is the place to finish the thought that brought the visitor here. If the ad said free estimates, the offer is a free estimate, not a newsletter. If the search was for emergency plumbing in San Antonio, the offer is a call now, not a contact form that promises a reply in two days. Match the offer to the moment, and the visitor does not have to think. They just have to act.",
+      "Make the offer concrete and low risk. Vague offers do not convert because nobody knows what they are agreeing to. Get started means nothing. Get a written quote by tomorrow means something. Book a free 15-minute call tells the visitor exactly how much time it costs and what they get out of it. The best offers for a South Texas business are usually the simplest ones: a quote, a booking, or a call. If your offer needs a paragraph to explain, it is not an offer. It is a pitch, and a pitch belongs somewhere else.",
+      "Once the offer is chosen, the rest of the page is simple. The headline says what the visitor gets. One or two lines say why they should believe it — real photos of your work, your service area, your hours. The form asks for the least you need to deliver on the offer: a name and a phone number will do for most local businesses. The button repeats the offer in plain words, like Get my free quote, instead of Submit. The same button can appear twice on a longer page, but it should always say the same thing, because the page only ever asks for one thing.",
+      "Once the page is live, the offer tells you whether it works, and the numbers are plain. Count the visitors, count the calls and form fills, and divide. If a hundred people land on the page and two of them reach out, the offer or the page needs work — not a bigger ad budget. Change one thing at a time: the offer first, then the headline, then the form. A small business in San Antonio does not need a testing tool or a dashboard full of charts. It needs to know whether the page earns its keep, and the answer is in the phone log, not in a report.",
+      "If your current page asks visitors to do three things, fixing it does not mean starting over. Pick the offer that brings in the customers you actually want, take the rest off the page, and let the page do its one job. A landing page is $150, web design is $375, and web development is $675 when the page has to do real work like booking or ordering — final prices, not starting points. Send a brief to studio@n3xuskonc3ptz.com or call 210-275-1837, Monday to Friday, 09:00 to 18:00, and tell us what you want the page to do. We will tell you what it takes, in plain terms, before you pay anything."
+    ],
+  },
+{
     slug: "south-texas-web-design-mistakes",
     title: "The South Texas web design mistakes we see most from local businesses",
     date: "2026-12-08",
