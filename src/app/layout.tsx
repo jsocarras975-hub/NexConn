@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
+import { connection } from "next/server";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
@@ -83,10 +85,17 @@ export const viewport: Viewport = { themeColor: "#080b12" };
 import { getBusinessSetting } from "@/lib/settings";
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Nonce-based CSP (middleware.ts) requires dynamic rendering: a nonce is
+  // minted per request, so pages cannot be prerendered with a stale one.
+  // connection() opts every route into per-request rendering; headers()
+  // reads the nonce middleware forwarded so the JSON-LD script below can
+  // carry it (Next.js stamps its own framework scripts automatically).
+  await connection();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const maintenanceNotice = await getBusinessSetting("maintenance_notice");
   return <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
     <head>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(orgJsonLd) }} />
+      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: safeJsonLd(orgJsonLd) }} />
     </head>
     <body>
       {maintenanceNotice && (

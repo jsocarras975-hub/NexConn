@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { JOURNAL } from "@/data/studio";
@@ -17,6 +18,8 @@ export function generateStaticParams() {
 
 export default async function JournalArticle({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  // Per-request CSP nonce from middleware, for the JSON-LD script below.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const post = JOURNAL.find((p) => p.slug === slug);
   if (!post) notFound();
   const others = JOURNAL.filter((p) => p.slug !== slug).slice(0, 3);
@@ -34,7 +37,7 @@ export default async function JournalArticle({ params }: { params: Promise<{ slu
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/journal/${slug}` },
   };
   return <main className="container section">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(articleJsonLd) }} />
+    <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: safeJsonLd(articleJsonLd) }} />
     <Link href="/journal" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white"><ArrowLeft size={15} /> All journal</Link>
     <article className="mx-auto mt-10 max-w-2xl">
       <p className="eyebrow">{post.category} · {post.date} · {post.readMin} min read</p>
