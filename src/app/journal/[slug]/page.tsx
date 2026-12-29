@@ -12,9 +12,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return pageMetadata(`/journal/${slug}`, post.title, post.dek);
 }
 
-export function generateStaticParams() {
-  return JOURNAL.map((p) => ({ slug: p.slug }));
-}
+// Nonce CSP requires per-request rendering (see middleware.ts);
+// prerendered HTML would carry no nonce and its inline scripts would
+// be blocked. Content is static data, so SSR is cheap.
+export const dynamic = "force-dynamic";
 
 export default async function JournalArticle({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

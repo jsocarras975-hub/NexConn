@@ -12,9 +12,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return pageMetadata(`/work/${slug}`, item.title, item.summary);
 }
 
-export function generateStaticParams() {
-  return WORK.map((w) => ({ slug: w.slug }));
-}
+// Nonce CSP requires per-request rendering (see middleware.ts);
+// prerendered HTML would carry no nonce and its inline scripts would
+// be blocked. Content is static data, so SSR is cheap.
+export const dynamic = "force-dynamic";
 
 export default async function WorkDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

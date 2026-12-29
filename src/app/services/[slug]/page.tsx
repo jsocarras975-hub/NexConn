@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { notFound } from "next/navigation";
 import { SectionHeading } from "@/components/section-heading";
 import { SubscribeButton } from "@/components/subscribe-button";
-import { SERVICES } from "@/data/studio";
 import { getServiceBySlug, getServices } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
 import { getPlanByServiceSlug } from "@/lib/plans";
@@ -15,10 +14,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const service = await getServiceBySlug(slug);
   if (!service) return undefined;
   return pageMetadata(`/services/${slug}`, service.name, service.pitch);
-}
-
-export function generateStaticParams() {
-  return SERVICES.map((s) => ({ slug: s.slug }));
 }
 
 export default async function ServiceDetail({ params }: { params: Promise<{ slug: string }> }) {
