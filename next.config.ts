@@ -1,31 +1,10 @@
 import type { NextConfig } from "next";
 
-// Content Security Policy. What the app actually loads in the browser:
-// - Same-origin scripts, styles, images and fonts (Next.js, Tailwind,
-//   next/font — the IBM Plex fonts are self-hosted, so no Google Fonts
-//   request leaves the browser).
-//   Nothing else is loaded cross-origin: Stripe checkout is a server-side
-//   redirect (no Stripe.js in the browser), Resend is server-side only, and
-//   product images come from the configured S3 public base URL over HTTPS
-//   (covered by img-src https:).
-// Next.js without a nonce setup needs 'unsafe-inline' for its own scripts
-// and styles; that is the standard trade-off until nonces are introduced.
-// If a new third-party embed is added later, extend the matching directive
-// here instead of loosening default-src. To debug a report without blocking,
-// change "Content-Security-Policy" to "Content-Security-Policy-Report-Only".
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https:",
-  "font-src 'self' data:",
-  "connect-src 'self' https://challenges.cloudflare.com",
-  "frame-src https://challenges.cloudflare.com",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join("; ");
+// Content Security Policy is NOT set here anymore: middleware.ts mints a
+// per-request nonce CSP (script-src without 'unsafe-inline') and is the
+// single owner of that header. A static CSP here would be enforced
+// alongside it and, having no nonce, would block Next.js inline scripts.
+// The remaining static security headers live below.
 
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "off" },
@@ -41,7 +20,6 @@ const securityHeaders = [
   // removed: it breaks localhost in Safari and the site serves no HTTP
   // resources in production anyway.)
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-  { key: "Content-Security-Policy", value: contentSecurityPolicy },
 ];
 
 const nextConfig: NextConfig = {
