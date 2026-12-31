@@ -23,6 +23,9 @@ const staticRoutes = [
   "/book",
   "/contact",
   "/transmissions",
+  "/privacy",
+  "/terms",
+  "/refund",
   // /cart is deliberately absent: robots.txt disallows it, and a sitemap
   // must not list URLs the crawler is told not to visit.
 ];
@@ -48,13 +51,30 @@ export async function GET() {
   }
   const services = await getServices();
   // Spanish twins of the translated pages (see src/lib/i18n.ts).
-  const esRoutes = ["/es", "/es/services", "/es/work", "/es/book", "/es/contact"];
+  const esRoutes = [
+    "/es",
+    "/es/services",
+    "/es/work",
+    "/es/book",
+    "/es/contact",
+    "/es/about",
+    "/es/studio",
+    "/es/transmissions",
+    "/es/lab",
+    "/es/lab/ledger",
+    "/es/lab/relay",
+    "/es/lab/house",
+    "/es/privacy",
+    "/es/terms",
+    "/es/refund",
+  ];
   const urls: Entry[] = [
     ...staticRoutes.map((u) => entry(u === "" ? "/" : u, u === "/journal" ? latestJournalDate : undefined)),
     ...esRoutes.map((u) => entry(u)),
     ...services.map((s) => entry(`/services/${s.slug}`)),
     ...services.map((s) => entry(`/es/services/${s.slug}`)),
     ...WORK.map((w) => entry(`/work/${w.slug}`)),
+    ...WORK.map((w) => entry(`/es/work/${w.slug}`)),
     // Product detail pages live in the store under the same slug.
     ...products.map((p) => entry(`/store/${p.slug}`, p.updatedAt.toISOString().slice(0, 10))),
     ...JOURNAL.map((p) => entry(`/journal/${p.slug}`, p.date)),

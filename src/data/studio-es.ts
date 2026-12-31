@@ -212,7 +212,18 @@ export const SERVICES_ES: Record<string, ServiceEs> = {
   },
 };
 
-export type WorkEs = { type: string; duration: string; summary: string };
+// `client` is only set where the English value is translatable text
+// ("This studio", "Studio R&D"); proper-noun clients fall back to the
+// English field, as do titles, stack, and years.
+export type WorkEs = {
+  type: string;
+  duration: string;
+  summary: string;
+  problem: string;
+  approach: string;
+  outcome: string;
+  client?: string;
+};
 
 export const WORK_ES: Record<string, WorkEs> = {
   "elite-crete-systems-south-tx-web-platform": {
@@ -220,45 +231,91 @@ export const WORK_ES: Record<string, WorkEs> = {
     duration: "6 semanas",
     summary:
       "Una plataforma web para contratistas de pisos de alto rendimiento en el sur de Texas: especificaciones, ubicaciones y un camino de la consulta al trabajo.",
+    problem:
+      "Los pisos decorativos e industriales se venden con confianza y muestras, pero la presencia digital era un folleto que no ayudaba a un contratista general ni a un propietario a dar el siguiente paso. Las especificaciones estaban dispersas. El contacto caía en el vacío.",
+    approach:
+      "Reconstruimos la superficie como una plataforma de trabajo: sistemas y casos de uso (cocinas, hangares, salas de exhibición) como rutas de primer nivel, un flujo de consulta más limpio y un stack que un operador local sí puede actualizar. Fotografía oscura, centrada en el material, en lugar de concreto de clipart.",
+    outcome:
+      "Un sitio que se lee como el producto: denso, de ingeniería, específico. Las consultas llegan con contexto (caso de uso, ubicación, plazo) en lugar de un formulario en blanco.",
   },
   "nexus-moderation-bot": {
     type: "Sistemas de bots",
     duration: "Producto continuo",
     summary:
       "Un bot de Discord que hace dos trabajos bien: mantener la sala limpia y darle a la economía la profundidad suficiente para que la gente se quede.",
+    problem:
+      "La mayoría de los bots públicos son un montón de comandos sin memoria. Las comunidades los superan en cuanto necesitan roles a la medida, registros contables o una moderación que entienda sus reglas.",
+    approach:
+      "Postgres para el registro y los casos. Comandos slash con árboles de permisos reales. Moderación que registra, vence y puede apelarse. Una economía con salidas para la moneda, para que la inflación no se coma el servidor en un mes.",
+    outcome:
+      "El bot de referencia del estudio: el mismo esqueleto que bifurcamos para los servidores de clientes. Desplegado como un producto, no como un script de fin de semana.",
   },
   "wicked-smokes": {
     type: "Marca web",
     duration: "3 semanas",
     summary:
       "Una superficie comercial para una tienda de humo que necesitaba sentirse adulta: vidrio oscuro, acero, sin carnaval de neón.",
+    problem:
+      "La categoría tiende a lo estridente. La tienda quería una presencia que se viera como el mostrador: mate, específica, fácil de revisar en el celular entre vueltas.",
+    approach:
+      "Tienda en React 19 con un catálogo ajustado, ubicación y horarios, y un sistema visual tomado de los muebles reales. Tipografía y contraste primero; la decoración, al final.",
+    outcome:
+      "Un sitio que coincide con el local. Catálogo e información de visita sin olor a plantilla.",
   },
   "zenith-automation": {
     type: "Web de sistemas",
     duration: "—",
     summary: "Una capa de operaciones para equipos ahogados en copiar y pegar entre herramientas.",
+    problem:
+      "Las cotizaciones, los seguimientos y los estados vivían en tres chats y una hoja de cálculo. Nada tenía una fuente única de verdad.",
+    approach:
+      "Una API pequeña y un conjunto de workers que vigilan las herramientas que ya usan y escriben una sola línea de tiempo. Sin una nueva «plataforma» en la que iniciar sesión, a menos que la quieran.",
+    outcome:
+      "Las entregas entre personas dejaron de caerse. El panel es un subproducto: el trabajo es el producto.",
   },
   "crypto-pulse": {
     type: "Sistemas web",
     duration: "Sprint de I+D",
     summary: "Un tablero de pulso del mercado: pocos números, latencia honesta, sin adornos de casino.",
+    problem: "Las interfaces de cripto gritan. Queríamos una terminal que un operador cansado pudiera leer.",
+    approach:
+      "Cotizaciones en vivo por socket, cifras tabulares, estados discretos. Sin logotipos de tokens como decoración. Alertas como lista, no como confeti.",
+    outcome:
+      "Un tablero interno que todavía usamos cuando necesitamos una lectura, y un patrón que reutilizamos para cualquier superficie de operaciones en vivo.",
+    client: "I+D del estudio",
   },
   "galactic-nights": {
     type: "Marca web",
     duration: "2 semanas",
     summary: "Identidad del evento y sitio para la noche: cartel, boletos y dónde pararse.",
+    problem: "La noche tenía nombre. Internet tenía un evento de Facebook y un JPEG.",
+    approach:
+      "Una sola noche con desplazamiento: la tipografía como identidad, una fotografía tranquila de la ciudad, y los boletos y el cartel como únicos trabajos de la página.",
+    outcome:
+      "Algo que puede enviar por mensaje y que al abrirse sigue pareciendo un cartel.",
   },
   "neon-galactic-nights": {
     type: "Marca web",
     duration: "3 semanas",
     summary:
       "La temporada siguiente: un sistema de identidad más preciso y una página que puede alojar una serie, no una sola fecha.",
+    problem:
+      "Las páginas de eventos únicos se pudren. La serie necesitaba un hogar que pudiera recibir la siguiente fecha sin una reconstrucción.",
+    approach:
+      "Un contenedor de temporada, noches archivadas y un lenguaje de movimiento que se queda en la tipografía: sin sopa de partículas.",
+    outcome: "Una página de serie viva. Agregar una fecha es contenido, no un proyecto.",
   },
   "n3xus-konc3pt-z": {
     type: "Sistemas de marca web",
     duration: "Reconstrucción",
     summary:
       "El sitio de la casa. Reconstruido desde una plantilla de ceros hasta un sistema operativo de estudio que sí trabaja.",
+    problem:
+      "El sitio anterior decía tener una estética cyberpunk y luego publicaba 0 proyectos, 0 bots y 0% de satisfacción. Las páginas internas eran delgadas. El texto se repetía. Los emojis hacían de sistema de diseño.",
+    approach:
+      "Un modelo de contenido real, trabajo honesto, un constructor de briefs, una tienda y una mesa de soporte. Oscuro, tipográfico, sin neón. Las 3 D se quedan; cambia la ejecución.",
+    outcome: "El sitio en el que está. Úselo como prueba.",
+    client: "Este estudio",
   },
 };
 

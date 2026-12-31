@@ -9,6 +9,17 @@ describe("EN/ES path mapping", () => {
     expect(toEsPath("/work")).toBe("/es/work");
     expect(toEsPath("/contact")).toBe("/es/contact");
     expect(toEsPath("/book")).toBe("/es/book");
+    expect(toEsPath("/work/wicked-smokes")).toBe("/es/work/wicked-smokes");
+    expect(toEsPath("/about")).toBe("/es/about");
+    expect(toEsPath("/studio")).toBe("/es/studio");
+    expect(toEsPath("/transmissions")).toBe("/es/transmissions");
+    expect(toEsPath("/lab")).toBe("/es/lab");
+    expect(toEsPath("/lab/ledger")).toBe("/es/lab/ledger");
+    expect(toEsPath("/lab/relay")).toBe("/es/lab/relay");
+    expect(toEsPath("/lab/house")).toBe("/es/lab/house");
+    expect(toEsPath("/privacy")).toBe("/es/privacy");
+    expect(toEsPath("/terms")).toBe("/es/terms");
+    expect(toEsPath("/refund")).toBe("/es/refund");
   });
 
   it("sends English-only pages to the Spanish home", () => {
@@ -17,7 +28,8 @@ describe("EN/ES path mapping", () => {
     expect(toEsPath("/store")).toBe("/es");
     expect(toEsPath("/admin")).toBe("/es");
     expect(toEsPath("/login")).toBe("/es");
-    expect(toEsPath("/work/wicked-smokes")).toBe("/es");
+    expect(toEsPath("/store/some-product")).toBe("/es");
+    expect(toEsPath("/portal")).toBe("/es");
   });
 
   it("maps Spanish pages back to their English twin", () => {
@@ -27,6 +39,10 @@ describe("EN/ES path mapping", () => {
     expect(toEnPath("/es/work")).toBe("/work");
     expect(toEnPath("/es/contact")).toBe("/contact");
     expect(toEnPath("/es/book")).toBe("/book");
+    expect(toEnPath("/es/work/wicked-smokes")).toBe("/work/wicked-smokes");
+    expect(toEnPath("/es/about")).toBe("/about");
+    expect(toEnPath("/es/lab/house")).toBe("/lab/house");
+    expect(toEnPath("/es/privacy")).toBe("/privacy");
     expect(toEnPath("/es/nope")).toBe("/");
   });
 

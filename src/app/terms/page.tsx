@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { localizedMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata(
+export const metadata: Metadata = localizedMetadata(
   "/terms",
+  "en",
   "Terms of Service",
   "The terms for using N3xUs Konc3pt'z products and services.",
 );

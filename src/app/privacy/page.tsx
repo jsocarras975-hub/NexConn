@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
+import { localizedMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata(
+export const metadata: Metadata = localizedMetadata(
   "/privacy",
+  "en",
   "Privacy Policy",
   "How N3xUs Konc3pt'z collects, uses, and protects your information, and the choices you have over your data.",
 );

@@ -36,7 +36,7 @@ export async function SiteHeader() {
           <Link href={localizeHref("/services", locale)} className="hover:text-white">{t.navServices}</Link>
           <Link href={localizeHref("/work", locale)} className="hover:text-white">{t.navWork}</Link>
           <Link href="/store" className="hover:text-white">{t.navStore}</Link>
-          <Link href="/lab" className="hover:text-white">{t.navLab}</Link>
+          <Link href={localizeHref("/lab", locale)} className="hover:text-white">{t.navLab}</Link>
           <Link href="/journal" className="hover:text-white">{t.navJournal}</Link>
           <Link href={localizeHref("/contact", locale)} className="hover:text-white">{t.navContact}</Link>
         </nav>

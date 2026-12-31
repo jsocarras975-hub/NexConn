@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { localizedMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata(
+export const metadata: Metadata = localizedMetadata(
   "/refund",
+  "en",
   "Refund Policy",
   "When N3xUs Konc3pt'z refunds digital products and project work, and how to ask for one.",
 );

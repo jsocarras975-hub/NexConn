@@ -6,19 +6,38 @@
 // /es/services/<slug>). Same slugs keep the toggle a simple prefix
 // add/strip and keep service URLs stable across languages.
 //
-// Translated surfaces (phase 1): home, services index + service detail,
-// work index, contact, open-a-brief, plus header/footer/mobile-nav/
-// cookie chrome. Journal, store, lab, about/studio/transmissions, auth,
-// portal and admin stay English for now; the toggle on those pages links
-// to the Spanish home (/es) instead of a page that does not exist, and
-// the toggle on a Spanish page always links back to its English twin.
+// Translated surfaces: phase 1 (2026-12-31) home, services index +
+// service detail, work index, contact, open-a-brief; phase 2 (same day,
+// Juan: "Translate the rest of the site too") work detail, about, studio,
+// transmissions, lab (+ ledger/relay/house), privacy/terms/refund, plus
+// header/footer/mobile-nav/cookie chrome. Journal, store/checkout, auth,
+// portal and admin stay English (separate decision); the toggle on those
+// pages links to the Spanish home (/es) instead of a page that does not
+// exist, and the toggle on a Spanish page always links back to its
+// English twin.
 
 export type Locale = "en" | "es";
 
-const TRANSLATED_EXACT = new Set(["/", "/services", "/work", "/contact", "/book"]);
+const TRANSLATED_EXACT = new Set([
+  "/",
+  "/services",
+  "/work",
+  "/contact",
+  "/book",
+  "/about",
+  "/studio",
+  "/transmissions",
+  "/lab",
+  "/lab/ledger",
+  "/lab/relay",
+  "/lab/house",
+  "/privacy",
+  "/terms",
+  "/refund",
+]);
 
 export function isTranslatedPath(pathname: string): boolean {
-  return TRANSLATED_EXACT.has(pathname) || pathname.startsWith("/services/");
+  return TRANSLATED_EXACT.has(pathname) || pathname.startsWith("/services/") || pathname.startsWith("/work/");
 }
 
 export function localeFromPathname(pathname: string): Locale {
