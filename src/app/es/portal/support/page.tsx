@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { SupportCenter } from "@/components/support-center";
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Centro de soporte | N3xUs Konc3pt'z" };
+export const metadata: Metadata = { title: "Centro de soporte" };
 
 export default async function SupportPage() {
   const user = await getCurrentUser();

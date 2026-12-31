@@ -4,7 +4,7 @@ import { VerifyEmailPage } from "@/components/verify-email-page";
 // The URL carries a bearer token, so this page is never cached.
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Verificar correo | N3xUs Konc3pt'z" };
+export const metadata: Metadata = { title: "Verificar correo" };
 
 export default async function Page({
   searchParams,

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CartPage } from "@/components/cart-page";
 
-export const metadata: Metadata = { title: "Su carrito | N3xUs Konc3pt'z" };
+export const metadata: Metadata = { title: "Su carrito" };
 
 export default function Carrito() {
   return (

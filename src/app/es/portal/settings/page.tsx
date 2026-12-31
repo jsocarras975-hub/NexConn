@@ -3,7 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { AccountProfile } from "@/components/account-profile";
 import { DataControls } from "@/components/data-controls";
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Configuración de la cuenta | N3xUs Konc3pt'z" };
+export const metadata: Metadata = { title: "Configuración de la cuenta" };
 
 export const dynamic = "force-dynamic";
 
