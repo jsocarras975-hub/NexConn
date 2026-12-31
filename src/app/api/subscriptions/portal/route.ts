@@ -8,7 +8,9 @@ export const runtime = "nodejs";
 // Sends the customer to Stripe's hosted billing portal, where they can
 // update their card, see subscription invoices, or cancel. Stripe hosts it,
 // so no card data ever touches this site.
-export async function POST() {
+export async function POST(req: Request) {
+  const body = await req.json().catch(() => null);
+  const locale = body?.locale === "es" ? "es" : "en";
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Sign in to manage billing." }, { status: 401 });
 
@@ -21,7 +23,8 @@ export async function POST() {
     const customerId = await getOrCreateStripeCustomer(stripe, user);
     const session = await stripe.billingPortal.sessions.create({
       customer: customerId,
-      return_url: `${appUrl}/portal/billing`,
+      locale,
+      return_url: `${appUrl}${locale === "es" ? "/es" : ""}/portal/billing`,
     });
     return NextResponse.json({ url: session.url }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {

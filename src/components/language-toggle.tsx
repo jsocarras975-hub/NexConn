@@ -6,8 +6,8 @@ import { CHROME, localeFromPathname, toEnPath, toEsPath } from "@/lib/i18n";
 
 // EN | ES pill in the header (visible at every width) and in the mobile
 // menu. On translated pages it links to the same page in the other
-// language; on English-only pages (journal, store, admin, auth) ES links
-// to the Spanish home instead of a page that does not exist yet.
+// language; on English-only pages (journal, admin) ES links to the
+// Spanish home instead of a page that does not exist yet.
 export function LanguageToggle({ className = "" }: { className?: string }) {
   const pathname = usePathname() ?? "/";
   const locale = localeFromPathname(pathname);

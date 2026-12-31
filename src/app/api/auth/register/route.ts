@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   try {
     const parsed = registerSchema.safeParse(await req.json());
     if (!parsed.success) return NextResponse.json({ error: "Please check your details." }, { status: 400 });
-    const { name, email, password, captchaToken } = parsed.data;
+    const { name, email, password, captchaToken, locale } = parsed.data;
 
     const captcha = await verifyCaptcha(req, captchaToken);
     if (!captcha.ok) return NextResponse.json({ error: captcha.reason }, { status: 400 });
@@ -50,7 +50,7 @@ export async function POST(req: Request) {
             tokenVersion: { increment: 1 },
           },
         });
-        await sendVerificationEmail(reclaimed);
+        await sendVerificationEmail(reclaimed, locale ?? "en");
         return NextResponse.json(
           {
             error: "This email is registered but not verified. Check your inbox for the verification link.",
@@ -76,7 +76,7 @@ export async function POST(req: Request) {
     const user = await prisma.user.create({
       data: { name, email: normalized, passwordHash: await bcrypt.hash(password, 12), role: "CLIENT" },
     });
-    await sendVerificationEmail(user);
+    await sendVerificationEmail(user, locale ?? "en");
     await auditLog({ actorId: user.id, action: "ACCOUNT_REGISTERED", target: user.id, req });
     // Instant owner alert via the studio Telegram bot (new accounts only;
     // reclaims and already-registered addresses stay silent).

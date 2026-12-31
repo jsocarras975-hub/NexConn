@@ -51,7 +51,7 @@ export async function POST(req: Request) {
     prisma.passwordResetToken.create({ data: { userId: user.id, tokenHash, expiresAt } }),
   ]);
 
-  const resetUrl = new URL("/reset-password", process.env.APP_URL);
+  const resetUrl = new URL(parsed.data.locale === "es" ? "/es/reset-password" : "/reset-password", process.env.APP_URL);
   resetUrl.searchParams.set("token", rawToken);
   const sent = await sendEmail({
     to: user.email,

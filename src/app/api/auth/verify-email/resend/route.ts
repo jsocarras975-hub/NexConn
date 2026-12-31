@@ -42,7 +42,7 @@ export async function POST(req: Request) {
   });
 
   if (user && !user.disabled && !user.emailVerified) {
-    await sendVerificationEmail(user);
+    await sendVerificationEmail(user, parsed.data.locale ?? "en");
   }
 
   return NextResponse.json(GENERIC, { headers: NO_STORE });

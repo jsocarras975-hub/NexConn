@@ -6,6 +6,9 @@ import { enforceRateLimit } from "@/lib/rate-limit";
 import { automaticTaxParams } from "@/lib/tax";
 export const runtime = "nodejs";
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const body = await req.json().catch(() => null);
+  const locale = body?.locale === "es" ? "es" : "en";
+  const prefix = locale === "es" ? "/es" : "";
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Sign in to pay this invoice." }, { status: 401 });
 
@@ -42,13 +45,13 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     // genuinely new session gets a fresh key.
     const idempotencyKey = `n3xus-invoice-${invoice.id}-${invoice.stripeCheckoutSession ?? "none"}-${invoice.totalCents}`;
     const session = await stripe.checkout.sessions.create({
-      mode: "payment", customer_email: invoice.user?.email ?? user.email, client_reference_id: invoice.id,
+      mode: "payment", locale, customer_email: invoice.user?.email ?? user.email, client_reference_id: invoice.id,
       ...automaticTaxParams(),
       metadata: { invoiceId: invoice.id, userId: user.id, invoiceNumber: invoice.invoiceNumber },
       payment_intent_data: { metadata: { invoiceId: invoice.id, userId: user.id } },
       line_items: [{ quantity: 1, price_data: { currency: invoice.currency.toLowerCase(), unit_amount: invoice.totalCents, product_data: { name: `N3xUs Konc3pt'z invoice ${invoice.invoiceNumber}` } } }],
-      success_url: `${appUrl}/portal/invoices/${invoice.id}?payment=success`,
-      cancel_url: `${appUrl}/portal/invoices/${invoice.id}?payment=cancelled`,
+      success_url: `${appUrl}${prefix}/portal/invoices/${invoice.id}?payment=success`,
+      cancel_url: `${appUrl}${prefix}/portal/invoices/${invoice.id}?payment=cancelled`,
     }, { idempotencyKey });
     if (!session.url) throw new Error("Stripe did not return a checkout URL.");
     const saved = await prisma.invoice.updateMany({ where: { id, userId: user.id, status: { in: ["SENT", "OVERDUE"] } }, data: { stripeCheckoutSession: session.id } });

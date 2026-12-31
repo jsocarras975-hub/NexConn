@@ -58,7 +58,7 @@ export default function Relay() {
       </div>
       <aside className="space-y-5">
         <div className="card p-6"><p className="text-sm font-semibold">Intenciones</p><ul className="mt-3 space-y-2 text-sm text-slate-400"><li>• <strong className="text-slate-200">Horario</strong> — cuándo está activo el mostrador</li><li>• <strong className="text-slate-200">Menú</strong> — qué vende el estudio</li><li>• <strong className="text-slate-200">Persona</strong> — transferencia a un brief</li></ul></div>
-        <div className="card p-6"><p className="text-sm font-semibold">Se entrega como</p><p className="mt-2 text-sm leading-6 text-slate-400">El Telegram Auto-Responder en la <Link href="/store" className="text-cyan-300">tienda</Link> — $9.99, el mismo cerebro.</p><Link href="/store" className="btn-secondary mt-4 w-full">Obtener el script</Link></div>
+        <div className="card p-6"><p className="text-sm font-semibold">Se entrega como</p><p className="mt-2 text-sm leading-6 text-slate-400">El Telegram Auto-Responder en la <Link href="/es/store" className="text-cyan-300">tienda</Link> — $9.99, el mismo cerebro.</p><Link href="/es/store" className="btn-secondary mt-4 w-full">Obtener el script</Link></div>
         <Link href="/es/book" className="btn-primary w-full">Hablar con una persona — abrir un brief</Link>
       </aside>
     </div>

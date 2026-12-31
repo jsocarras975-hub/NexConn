@@ -23,10 +23,10 @@ export function SubscribeButton({ plan, serviceSlug, locale = "en" }: { plan: st
             const response = await fetch("/api/subscriptions/checkout", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ plan }),
+              body: JSON.stringify({ plan, locale }),
             });
             if (response.status === 401) {
-              window.location.href = `/login?next=${es ? "/es" : ""}/services/${serviceSlug}`;
+              window.location.href = `${es ? "/es" : ""}/login?next=${es ? "/es" : ""}/services/${serviceSlug}`;
               return;
             }
             const data = await response.json().catch(() => ({}));

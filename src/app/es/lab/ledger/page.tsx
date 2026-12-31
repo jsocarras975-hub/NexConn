@@ -101,7 +101,7 @@ export default function Ledger() {
       </div>
       <aside className="space-y-5">
         <div className="card p-6"><p className="text-xs uppercase tracking-widest text-slate-500">Saldo</p><p className="mt-2 text-3xl font-semibold">{credits} <span className="text-base text-slate-500">créditos</span></p><p className="mt-3 text-sm text-slate-400">Inventario: {inventory.length ? inventory.join(", ") : "vacío"}</p><p className="mt-1 text-sm text-slate-400">Bono diario: {dailyDone ? "reclamado" : "disponible — /daily"}</p></div>
-        <div className="card p-6"><p className="text-sm font-semibold">Se entrega como</p><p className="mt-2 text-sm leading-6 text-slate-400">La plantilla Discord Economy Bot en la <Link href="/store" className="text-cyan-300">tienda</Link> — $49.99, el mismo patrón respaldado por Postgres.</p><Link href="/store" className="btn-secondary mt-4 w-full">Obtener la plantilla</Link></div>
+        <div className="card p-6"><p className="text-sm font-semibold">Se entrega como</p><p className="mt-2 text-sm leading-6 text-slate-400">La plantilla Discord Economy Bot en la <Link href="/es/store" className="text-cyan-300">tienda</Link> — $49.99, el mismo patrón respaldado por Postgres.</p><Link href="/es/store" className="btn-secondary mt-4 w-full">Obtener la plantilla</Link></div>
       </aside>
     </div>
   </main>;

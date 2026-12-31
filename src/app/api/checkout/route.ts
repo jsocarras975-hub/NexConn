@@ -16,6 +16,7 @@ const schema = z.object({
     }),
   ).min(1).max(20),
   couponCode: z.string().trim().max(40).optional(),
+  locale: z.enum(["en", "es"]).optional(),
 });
 
 export async function POST(req: Request) {
@@ -142,6 +143,8 @@ export async function POST(req: Request) {
     try {
       session = await stripe.checkout.sessions.create({
         mode: "payment",
+        // Hosted checkout in the language the cart was in.
+        locale: parsed.data.locale === "es" ? "es" : "en",
         customer_email: user.email,
         client_reference_id: orderId,
         metadata: { orderId, userId: user.id },
@@ -162,8 +165,8 @@ export async function POST(req: Request) {
             },
           };
         }),
-        success_url: `${appUrl}/portal?checkout=success`,
-        cancel_url: `${appUrl}/store?checkout=cancelled`,
+        success_url: `${appUrl}${parsed.data.locale === "es" ? "/es" : ""}/portal?checkout=success`,
+        cancel_url: `${appUrl}${parsed.data.locale === "es" ? "/es" : ""}/store?checkout=cancelled`,
       }, {
         // Stable per-order key prevents duplicate Stripe sessions on safe retries.
         idempotencyKey: `n3xus-checkout-${orderId}`,

@@ -5,11 +5,16 @@ import { z } from "zod";
 // verifyCaptcha call decides whether a missing token is acceptable.
 const captchaToken = z.string().min(1).max(2048).optional();
 
+// Page language the form was submitted from, so emailed links land on the
+// matching-language page. Optional: older clients omit it and get English.
+export const localeField = z.enum(["en", "es"]).optional();
+
 export const registerSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.email().max(254),
   password: z.string().min(12).max(128),
   captchaToken,
+  locale: localeField,
 });
 export const loginSchema = z.object({
   email: z.email().max(254),
@@ -29,6 +34,7 @@ export const inquirySchema = z.object({
 export const passwordResetRequestSchema = z.object({
   email: z.email().max(254),
   captchaToken,
+  locale: localeField,
 });
 export const passwordResetConfirmSchema = z.object({
   token: z.string().min(32).max(256),
@@ -36,4 +42,5 @@ export const passwordResetConfirmSchema = z.object({
 });
 export const verifyEmailResendSchema = z.object({
   email: z.email().max(254),
+  locale: localeField,
 });

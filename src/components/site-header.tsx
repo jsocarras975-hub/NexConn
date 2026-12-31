@@ -13,8 +13,8 @@ export async function SiteHeader() {
   const accountHref = user
     ? user.role === "OWNER" || user.role === "ADMIN"
       ? "/admin"
-      : "/portal"
-    : "/login";
+      : localizeHref("/portal", locale)
+    : localizeHref("/login", locale);
   const accountLabel = user
     ? user.role === "OWNER" || user.role === "ADMIN"
       ? t.controlCenter
@@ -35,7 +35,7 @@ export async function SiteHeader() {
         <nav aria-label={t.mainNav} className="hidden items-center gap-6 text-[13px] text-slate-300 lg:flex">
           <Link href={localizeHref("/services", locale)} className="hover:text-white">{t.navServices}</Link>
           <Link href={localizeHref("/work", locale)} className="hover:text-white">{t.navWork}</Link>
-          <Link href="/store" className="hover:text-white">{t.navStore}</Link>
+          <Link href={localizeHref("/store", locale)} className="hover:text-white">{t.navStore}</Link>
           <Link href={localizeHref("/lab", locale)} className="hover:text-white">{t.navLab}</Link>
           <Link href="/journal" className="hover:text-white">{t.navJournal}</Link>
           <Link href={localizeHref("/contact", locale)} className="hover:text-white">{t.navContact}</Link>
@@ -45,7 +45,7 @@ export async function SiteHeader() {
           <LanguageToggle />
 
           <Link
-            href="/cart"
+            href={localizeHref("/cart", locale)}
             aria-label={t.cart}
             className="rounded-full border border-white/10 p-2 text-slate-300 hover:text-white"
           >
@@ -58,7 +58,7 @@ export async function SiteHeader() {
                 {accountLabel}
               </Link>
             ) : (
-              <Link href="/login" className="text-sm text-slate-300 hover:text-white">
+              <Link href={localizeHref("/login", locale)} className="text-sm text-slate-300 hover:text-white">
                 {t.signIn}
               </Link>
             )}

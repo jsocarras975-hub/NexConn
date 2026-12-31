@@ -2,8 +2,10 @@
 import { useState } from "react";
 import { ShoppingCart, Check } from "lucide-react";
 import type { CartItem } from "@/lib/cart";
+import type { Locale } from "@/lib/i18n";
 
-export function AddToCartButton({ product }: { product: Omit<CartItem, "quantity"> }) {
+export function AddToCartButton({ product, locale = "en" }: { product: Omit<CartItem, "quantity">; locale?: Locale }) {
+  const es = locale === "es";
   const [added, setAdded] = useState(false);
   function add() {
     try {
@@ -20,6 +22,6 @@ export function AddToCartButton({ product }: { product: Omit<CartItem, "quantity
     }
   }
   return <button onClick={add} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-5 py-3 text-sm font-semibold text-cyan-200 hover:bg-cyan-400/20">
-    {added ? <><Check size={16}/> Added to cart</> : <><ShoppingCart size={16}/> Add to cart</>}
+    {added ? <><Check size={16}/> {es ? "Agregado al carrito" : "Added to cart"}</> : <><ShoppingCart size={16}/> {es ? "Agregar al carrito" : "Add to cart"}</>}
   </button>;
 }

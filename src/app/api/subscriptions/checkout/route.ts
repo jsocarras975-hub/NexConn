@@ -9,7 +9,7 @@ import { automaticTaxParams } from "@/lib/tax";
 
 export const runtime = "nodejs";
 
-const schema = z.object({ plan: z.string().min(1).max(60) });
+const schema = z.object({ plan: z.string().min(1).max(60), locale: z.enum(["en", "es"]).optional() });
 
 // Starts a Stripe Checkout session in subscription mode for a hosting plan.
 // The local Subscription row is created by the webhook when Stripe confirms
@@ -54,14 +54,15 @@ export async function POST(req: Request) {
     const customerId = await getOrCreateStripeCustomer(stripe, user);
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
+      locale: parsed.data.locale === "es" ? "es" : "en",
       customer: customerId,
       client_reference_id: user.id,
       ...automaticTaxParams(),
       metadata: { userId: user.id, plan: plan.slug, subscriptionCheckout: "true" },
       subscription_data: { metadata: { userId: user.id, plan: plan.slug } },
       line_items: [{ price: plan.stripePriceId, quantity: 1 }],
-      success_url: `${appUrl}/portal/billing?subscription=success`,
-      cancel_url: `${appUrl}/services/${plan.serviceSlug}?subscription=cancelled`,
+      success_url: `${appUrl}${parsed.data.locale === "es" ? "/es" : ""}/portal/billing?subscription=success`,
+      cancel_url: `${appUrl}${parsed.data.locale === "es" ? "/es" : ""}/services/${plan.serviceSlug}?subscription=cancelled`,
     });
     if (!session.url) throw new Error("Stripe did not return a checkout URL.");
     return NextResponse.json({ url: session.url }, { headers: { "Cache-Control": "no-store" } });

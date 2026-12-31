@@ -17,7 +17,7 @@ export function MobileNav({ accountHref, accountLabel, locale }: Props) {
   const links = [
     { href: localizeHref("/services", locale), label: t.navServices },
     { href: localizeHref("/work", locale), label: t.navWork },
-    { href: "/store", label: t.navStore },
+    { href: localizeHref("/store", locale), label: t.navStore },
     { href: localizeHref("/lab", locale), label: t.navLab },
     { href: "/journal", label: t.navJournal },
     { href: localizeHref("/about", locale), label: t.navAbout },

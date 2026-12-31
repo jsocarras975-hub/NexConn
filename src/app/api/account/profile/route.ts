@@ -13,6 +13,7 @@ const schema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
   currentPassword: z.string().max(128).optional(),
+  locale: z.enum(["en", "es"]).optional(),
 });
 
 export async function PATCH(req: Request) {
@@ -65,7 +66,7 @@ export async function PATCH(req: Request) {
     });
     if (emailChanged) {
       try {
-        await sendVerificationEmail(updated);
+        await sendVerificationEmail(updated, parsed.data.locale ?? "en");
       } catch (error) {
         console.error("Verification email for changed address failed", error);
       }

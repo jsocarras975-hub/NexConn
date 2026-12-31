@@ -67,6 +67,7 @@ export async function GET() {
     "/es/privacy",
     "/es/terms",
     "/es/refund",
+    "/es/store",
   ];
   const urls: Entry[] = [
     ...staticRoutes.map((u) => entry(u === "" ? "/" : u, u === "/journal" ? latestJournalDate : undefined)),
@@ -77,6 +78,7 @@ export async function GET() {
     ...WORK.map((w) => entry(`/es/work/${w.slug}`)),
     // Product detail pages live in the store under the same slug.
     ...products.map((p) => entry(`/store/${p.slug}`, p.updatedAt.toISOString().slice(0, 10))),
+    ...products.map((p) => entry(`/es/store/${p.slug}`, p.updatedAt.toISOString().slice(0, 10))),
     ...JOURNAL.map((p) => entry(`/journal/${p.slug}`, p.date)),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

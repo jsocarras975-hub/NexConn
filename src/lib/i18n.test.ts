@@ -20,16 +20,28 @@ describe("EN/ES path mapping", () => {
     expect(toEsPath("/privacy")).toBe("/es/privacy");
     expect(toEsPath("/terms")).toBe("/es/terms");
     expect(toEsPath("/refund")).toBe("/es/refund");
+    expect(toEsPath("/store")).toBe("/es/store");
+    expect(toEsPath("/store/telegram-auto-responder-script")).toBe("/es/store/telegram-auto-responder-script");
+    expect(toEsPath("/cart")).toBe("/es/cart");
+    expect(toEsPath("/login")).toBe("/es/login");
+    expect(toEsPath("/register")).toBe("/es/register");
+    expect(toEsPath("/forgot-password")).toBe("/es/forgot-password");
+    expect(toEsPath("/reset-password")).toBe("/es/reset-password");
+    expect(toEsPath("/verify-email")).toBe("/es/verify-email");
+    expect(toEsPath("/portal")).toBe("/es/portal");
+    expect(toEsPath("/portal/orders")).toBe("/es/portal/orders");
+    expect(toEsPath("/portal/invoices/abc123")).toBe("/es/portal/invoices/abc123");
+    expect(toEsPath("/portal/billing")).toBe("/es/portal/billing");
+    expect(toEsPath("/portal/settings")).toBe("/es/portal/settings");
+    expect(toEsPath("/offline")).toBe("/es/offline");
   });
 
   it("sends English-only pages to the Spanish home", () => {
     expect(toEsPath("/journal")).toBe("/es");
     expect(toEsPath("/journal/some-post")).toBe("/es");
-    expect(toEsPath("/store")).toBe("/es");
     expect(toEsPath("/admin")).toBe("/es");
-    expect(toEsPath("/login")).toBe("/es");
-    expect(toEsPath("/store/some-product")).toBe("/es");
-    expect(toEsPath("/portal")).toBe("/es");
+    expect(toEsPath("/admin/orders")).toBe("/es");
+    expect(toEsPath("/owner")).toBe("/es");
   });
 
   it("maps Spanish pages back to their English twin", () => {
@@ -43,6 +55,12 @@ describe("EN/ES path mapping", () => {
     expect(toEnPath("/es/about")).toBe("/about");
     expect(toEnPath("/es/lab/house")).toBe("/lab/house");
     expect(toEnPath("/es/privacy")).toBe("/privacy");
+    expect(toEnPath("/es/store")).toBe("/store");
+    expect(toEnPath("/es/store/telegram-auto-responder-script")).toBe("/store/telegram-auto-responder-script");
+    expect(toEnPath("/es/cart")).toBe("/cart");
+    expect(toEnPath("/es/login")).toBe("/login");
+    expect(toEnPath("/es/portal")).toBe("/portal");
+    expect(toEnPath("/es/portal/invoices/abc123")).toBe("/portal/invoices/abc123");
     expect(toEnPath("/es/nope")).toBe("/");
   });
 

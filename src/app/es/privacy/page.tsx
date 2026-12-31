@@ -49,7 +49,7 @@ export default function PrivacidadPage() {
 
       <h2>Sus opciones</h2>
       <p>
-        En la <Link href="/portal/settings">configuración de su cuenta</Link> puede descargar una
+        En la <Link href="/es/portal/settings">configuración de su cuenta</Link> puede descargar una
         copia de todo lo que guardamos sobre usted, y puede eliminar su cuenta. Eliminar su cuenta
         borra sus tickets, proyectos y mensajes; sus pedidos y facturas conservan solo su registro
         financiero, sin vínculo con usted, como estamos obligados a conservarlo por motivos

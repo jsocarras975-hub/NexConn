@@ -18,8 +18,8 @@ export default async function AccountSettingsPage() {
           Keep your contact details current. Your password is required before changing your sign-in email.
         </p>
       </div>
-      <AccountProfile initialName={user.name} initialEmail={user.email} role={user.role}/>
-      <DataControls/>
+      <AccountProfile initialName={user.name} initialEmail={user.email} role={user.role} locale="en" />
+      <DataControls locale="en" />
     </main>
   );
 }
