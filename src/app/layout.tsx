@@ -97,7 +97,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const maintenanceNotice = await getBusinessSetting("maintenance_notice");
   return <html lang={lang} className={`${plexSans.variable} ${plexMono.variable}`}>
     <head>
-      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: safeJsonLd(orgJsonLd) }} />
+      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: safeJsonLd(lang === "es" ? { ...orgJsonLd, description: "Estudio digital del sur de Texas: sitios web a la medida, aplicaciones, bots de Discord y Telegram, SEO y hosting administrado. Diseño, desarrollo e implementación desde un solo escritorio.", url: `${SITE_URL}/es` } : orgJsonLd) }} />
     </head>
     <body>
       {maintenanceNotice && (
