@@ -47,9 +47,13 @@ export async function GET() {
     products = [];
   }
   const services = await getServices();
+  // Spanish twins of the translated pages (see src/lib/i18n.ts).
+  const esRoutes = ["/es", "/es/services", "/es/work", "/es/book", "/es/contact"];
   const urls: Entry[] = [
     ...staticRoutes.map((u) => entry(u === "" ? "/" : u, u === "/journal" ? latestJournalDate : undefined)),
+    ...esRoutes.map((u) => entry(u)),
     ...services.map((s) => entry(`/services/${s.slug}`)),
+    ...services.map((s) => entry(`/es/services/${s.slug}`)),
     ...WORK.map((w) => entry(`/work/${w.slug}`)),
     // Product detail pages live in the store under the same slug.
     ...products.map((p) => entry(`/store/${p.slug}`, p.updatedAt.toISOString().slice(0, 10))),

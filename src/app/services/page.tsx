@@ -3,9 +3,9 @@ import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { SERVICE_GROUPS } from "@/data/studio";
 import { getServices } from "@/lib/services";
-import { pageMetadata } from "@/lib/seo";
+import { localizedMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("/services", "Services", "Final catalog prices, no starting-at games. Web design $375, web development $675, landing page $150, custom bots $50, hosting from $19.99/mo.");
+export const metadata = localizedMetadata("/services", "en", "Services", "Final catalog prices, no starting-at games. Web design $375, web development $675, landing page $150, custom bots $50, hosting from $19.99/mo.");
 
 export const dynamic = "force-dynamic";
 

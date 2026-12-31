@@ -23,6 +23,7 @@ declare global {
         element: HTMLElement,
         options: {
           sitekey: string;
+          language?: string;
           callback?: (token: string) => void;
           "expired-callback"?: () => void;
           "error-callback"?: () => void;
@@ -36,9 +37,11 @@ declare global {
 export function Turnstile({
   onVerify,
   onExpire,
+  language,
 }: {
   onVerify: (token: string) => void;
   onExpire?: () => void;
+  language?: string;
 }) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -51,6 +54,7 @@ export function Turnstile({
       if (!window.turnstile || !containerRef.current || widgetIdRef.current) return;
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
+        ...(language ? { language } : {}),
         callback: onVerify,
         "expired-callback": () => onExpire?.(),
         "error-callback": () => onExpire?.(),

@@ -92,8 +92,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   // carry it (Next.js stamps its own framework scripts automatically).
   await connection();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const pathname = (await headers()).get("x-pathname") ?? "/";
+  const lang = pathname === "/es" || pathname.startsWith("/es/") ? "es" : "en";
   const maintenanceNotice = await getBusinessSetting("maintenance_notice");
-  return <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
+  return <html lang={lang} className={`${plexSans.variable} ${plexMono.variable}`}>
     <head>
       <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: safeJsonLd(orgJsonLd) }} />
     </head>

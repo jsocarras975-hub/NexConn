@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { CHROME, localeFromPathname } from "@/lib/i18n";
 
 // Analytics consent (M11). First-party analytics only runs after the
 // visitor accepts; declining (or never choosing) means no page views are
@@ -16,6 +18,7 @@ export function analyticsConsented(): boolean {
 }
 
 export function CookieConsent() {
+  const t = CHROME[localeFromPathname(usePathname() ?? "/")];
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -36,13 +39,12 @@ export function CookieConsent() {
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#0b1220]/95 px-4 py-4 backdrop-blur">
       <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-3">
         <p className="min-w-0 flex-1 text-sm text-slate-300">
-          We measure visits with our own anonymous analytics — no cookies, no third parties.
-          Accept to help us see which pages are useful, or decline and nothing is recorded.{" "}
-          <Link href="/privacy" className="text-cyan-300 underline">Privacy Policy</Link>
+          {t.cookieText}{" "}
+          <Link href="/privacy" className="text-cyan-300 underline">{t.privacy}</Link>
         </p>
         <div className="flex gap-2">
-          <button type="button" className="btn-primary" onClick={() => choose("accepted")}>Accept</button>
-          <button type="button" className="btn-secondary" onClick={() => choose("declined")}>Decline</button>
+          <button type="button" className="btn-primary" onClick={() => choose("accepted")}>{t.cookieAccept}</button>
+          <button type="button" className="btn-secondary" onClick={() => choose("declined")}>{t.cookieDecline}</button>
         </div>
       </div>
     </div>

@@ -3,11 +3,11 @@ import { ArrowRight, ArrowUpRight, Bot, Boxes, Clock, Layers3, ShieldCheck, Spar
 import { SectionHeading } from "@/components/section-heading";
 import { SERVICE_GROUPS, WORK, PIPELINE, TESTIMONIALS, STUDIO } from "@/data/studio";
 import { getServices } from "@/lib/services";
-import { pageMetadata } from "@/lib/seo";
+import { localizedMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = pageMetadata("/", "N3xUs Konc3pt'z — Web Design, Development & Hosting", "South Texas digital studio for custom websites, apps, Discord and Telegram bots, SEO, and managed hosting. Design, development, and deployment from one desk.");
+export const metadata = localizedMetadata("/", "en", "N3xUs Konc3pt'z — Web Design, Development & Hosting", "South Texas digital studio for custom websites, apps, Discord and Telegram bots, SEO, and managed hosting. Design, development, and deployment from one desk.");
 
 const featuredWork = WORK.filter((w) => ["elite-crete-systems-south-tx-web-platform", "nexus-moderation-bot", "wicked-smokes", "n3xus-konc3pt-z"].includes(w.slug));
 

@@ -38,3 +38,45 @@ export function pageMetadata(path: string, title: string, description: string): 
     },
   };
 }
+
+// Metadata for a page that exists in both languages: canonical for this
+// locale plus hreflang alternates (en / es / x-default) so Google can
+// serve the right version. enPath is the English path ("/", "/services",
+// "/services/web-design", ...); the Spanish twin is /es + enPath.
+export function localizedMetadata(
+  enPath: string,
+  locale: "en" | "es",
+  title: string,
+  description: string,
+): Metadata {
+  const esPath = enPath === "/" ? "/es" : `/es${enPath}`;
+  const path = locale === "es" ? esPath : enPath;
+  const url = `${SITE_URL}${path === "/" ? "" : path}`;
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${SITE_URL}${enPath === "/" ? "" : enPath}`,
+        es: `${SITE_URL}${esPath}`,
+        "x-default": `${SITE_URL}${enPath === "/" ? "" : enPath}`,
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: SITE_NAME,
+      type: "website",
+      locale: locale === "es" ? "es_US" : "en_US",
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [OG_IMAGE],
+    },
+  };
+}

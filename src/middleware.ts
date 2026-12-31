@@ -84,6 +84,10 @@ export function middleware(request: NextRequest) {
   // x-nonce lets server components (JSON-LD) read it via headers().
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
+  // Lets server components (root layout lang, header/footer chrome) know
+  // which locale a route is in. Additive only: CSP/CSRF logic below is
+  // unchanged, and no locale redirects happen here.
+  requestHeaders.set("x-pathname", request.nextUrl.pathname);
   requestHeaders.set("Content-Security-Policy", csp);
 
   const next = () => {

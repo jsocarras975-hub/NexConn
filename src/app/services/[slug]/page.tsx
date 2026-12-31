@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { SectionHeading } from "@/components/section-heading";
 import { SubscribeButton } from "@/components/subscribe-button";
 import { getServiceBySlug, getServices } from "@/lib/services";
-import { pageMetadata } from "@/lib/seo";
+import { localizedMetadata } from "@/lib/seo";
 import { getPlanByServiceSlug } from "@/lib/plans";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) return undefined;
-  return pageMetadata(`/services/${slug}`, service.name, service.pitch);
+  return localizedMetadata(`/services/${slug}`, "en", service.name, service.pitch);
 }
 
 export default async function ServiceDetail({ params }: { params: Promise<{ slug: string }> }) {
